@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alisha Ilyas — AI Engineer & React Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0118;
+    color: #f5f3ff;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: #c026d3; color: white; }
+
+  .gradient-bg {
+    position: relative;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.35), transparent 50%),
+      radial-gradient(circle at 80% 0%, rgba(236, 72, 153, 0.3), transparent 50%),
+      radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.25), transparent 50%),
+      #0a0118;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    pointer-events: none;
+    animation: floatY 6s ease-in-out infinite;
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(circle at 50% 30%, black, transparent 70%);
+    mask-image: radial-gradient(circle at 50% 30%, black, transparent 70%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #f0abfc 0%, #c084fc 35%, #818cf8 70%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* NAV */
+  nav.topnav {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+  }
+  .nav-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 999px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    max-width: 720px;
+    width: calc(100% - 32px);
+  }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; color: #d1d5db; }
+  .nav-links a:hover { color: white; }
+  .nav-cta {
+    font-size: 12px; font-weight: 500; padding: 8px 16px; border-radius: 999px;
+    background: linear-gradient(135deg, #c026d3, #7c3aed);
+    box-shadow: 0 0 0 0 rgba(192, 38, 211, 0.5);
+    transition: box-shadow 0.3s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { box-shadow: 0 0 30px 4px rgba(192, 38, 211, 0.5); transform: translateY(-2px); }
+  .nav-burger { display: none; background: none; border: none; color: white; cursor: pointer; }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta.desktop-only { display: none; }
+    .nav-burger { display: block; }
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 78px; left: 16px; right: 16px;
+    z-index: 49;
+    background: rgba(20,10,35,0.97);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 18px;
+    padding: 20px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 15px; color: #e5e7eb; }
+  .mobile-menu .nav-cta { text-align: center; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 24px 100px;
+    overflow: hidden;
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 760px; text-align: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(192, 132, 252, 0.1);
+    border: 1px solid rgba(192, 132, 252, 0.25);
+    color: #e9d5ff;
+    border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+  .hero h1 {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: 1.05; font-weight: 700; margin-bottom: 24px;
+  }
+  .hero p {
+    color: #9ca3af; font-size: clamp(1rem, 2vw, 1.15rem);
+    max-width: 560px; margin: 0 auto 36px; line-height: 1.7;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .btn-glow, .btn-outline {
+    font-size: 14px; font-weight: 500; padding: 14px 28px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.25s;
+  }
+  .btn-glow {
+    background: linear-gradient(135deg, #c026d3, #7c3aed);
+  }
+  .btn-glow:hover { box-shadow: 0 0 30px 4px rgba(192, 38, 211, 0.5); transform: translateY(-2px); }
+  .btn-outline { border: 1.5px solid rgba(255,255,255,0.2); }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    position: relative;
+    padding: 28px 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: rgba(255,255,255,0.02);
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    width: max-content;
+    animation: scrollLeft 22s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes scrollLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-track span {
+    color: #6b7280; font-size: 14px; font-weight: 500;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* SECTIONS */
+  section.block { position: relative; padding: 110px 24px; max-width: 980px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12px; font-weight: 500; color: #d8b4fe;
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px;
+  }
+  .block h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; margin-bottom: 40px; max-width: 620px; }
+
+  /* ABOUT */
+  .about-text { color: #9ca3af; max-width: 620px; line-height: 1.8; margin-bottom: 44px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 560px; }
+  .stat-num { font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: #6b7280; }
+  @media (max-width: 600px) { .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
+
+  /* PROJECTS */
+  .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 760px) { .project-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: linear-gradient(165deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 26px;
+    padding: 36px 32px;
+    transition: all 0.3s ease;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { border-color: rgba(192, 132, 252, 0.4); transform: translateY(-6px); }
+  .card .tagline {
+    display: inline-block; font-size: 12px; font-weight: 500;
+    background: rgba(192, 132, 252, 0.1); border: 1px solid rgba(192, 132, 252, 0.25);
+    color: #e9d5ff; padding: 5px 14px; border-radius: 999px; margin-bottom: 20px; width: fit-content;
+  }
+  .card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+  .card p { color: #9ca3af; font-size: 14px; line-height: 1.7; margin-bottom: 24px; flex: 1; }
+  .stack-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .stack-tags span { font-size: 12px; padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); color: #cbd5e1; }
+  .card-link { font-size: 14px; font-weight: 500; color: #d8b4fe; display: inline-flex; align-items: center; gap: 6px; width: fit-content; }
+  .card-link:hover { color: #f0abfc; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; }
+  @media (max-width: 700px) { .skills-grid { grid-template-columns: 1fr; } }
+  .skill-row { margin-bottom: 4px; }
+  .skill-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+  .skill-top .name { color: #d1d5db; font-weight: 500; }
+  .skill-top .pct { color: #6b7280; }
+  .skill-track { height: 8px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+  .skill-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #c084fc, #60a5fa);
+    width: 0%;
+    transition: width 1.2s ease;
+  }
+
+  /* CONTACT */
+  .contact-block { text-align: center; max-width: 640px; }
+  .contact-block p { color: #9ca3af; margin-bottom: 40px; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .footer-note {
+    margin-top: 96px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 12px; color: #4b5563;
+  }
+
+  /* REVEAL ON SCROLL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-pill">
+    <a href="#home" class="nav-logo">AI<span class="text-gradient">.</span>Alisha</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta desktop-only">Hire me</a>
+    <button class="nav-burger" id="burgerBtn" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="nav-cta">Hire me</a>
+</div>
+
+<div class="gradient-bg">
+
+  <section class="hero" id="home">
+    <div class="grid-overlay"></div>
+    <div class="orb" style="width:380px;height:380px;top:5%;left:-8%;background:#7c3aed;"></div>
+    <div class="orb" style="width:320px;height:320px;top:15%;right:-10%;background:#ec4899;animation-delay:2s;"></div>
+    <div class="orb" style="width:280px;height:280px;bottom:0%;left:20%;background:#3b82f6;animation-delay:4s;"></div>
+
+    <div class="hero-inner">
+      <div class="badge"><span class="dot"></span>Open to AI/ML & full-stack roles</div>
+      <h1>Building intelligent<br><span class="text-gradient">systems that see</span></h1>
+      <p>I'm Alisha — a BSAI graduate engineering AI-powered web applications, where computer vision meets clean React interfaces.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-glow">View my work</a>
+        <a href="https://github.com/alishabsai2026" target="_blank" class="btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.49.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.135-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.255 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <section class="block" id="about">
+    <div class="eyebrow reveal">About</div>
+    <h2 class="reveal">From facial recognition models to the interfaces that put them in front of people.</h2>
+    <p class="about-text reveal">
+      I'm a fresh BS Artificial Intelligence graduate who likes finishing what I start — taking a
+      model from notebook to a real product someone actually uses. My final year project combined
+      face recognition with a full React + Flask system used for live attendance tracking. I care
+      about accuracy as much as I care about the three seconds it takes someone to understand a dashboard.
+    </p>
+    <div class="stat-grid">
+      <div class="reveal"><div class="stat-num text-gradient">94%+</div><div class="stat-label">Face recognition accuracy</div></div>
+      <div class="reveal"><div class="stat-num text-gradient">2</div><div class="stat-label">Full-stack AI projects</div></div>
+      <div class="reveal"><div class="stat-num text-gradient">3.12</div><div class="stat-label">CGPA</div></div>
+      <div class="reveal"><div class="stat-num text-gradient">BSAI</div><div class="stat-label">Degree</div></div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="eyebrow reveal">Selected work</div>
+    <h2 class="reveal">Projects I've shipped end to end</h2>
+    <div class="project-grid">
+      <div class="card reveal">
+        <div class="tagline">Final year project</div>
+        <h3>Teacher attendance & CHR system</h3>
+        <p>An AI-powered attendance platform that recognizes teachers' faces in real time and automatically logs class-hour records. Built with multi-role dashboards for admins, guards, directors and teachers.</p>
+        <div class="stack-tags">
+          <span>React JS</span><span>Python Flask</span><span>OpenCV</span><span>DeepFace</span><span>SQL</span>
+        </div>
+        <a href="https://github.com/alishabsai2026/Teacher-Attendance-CHR" target="_blank" class="card-link">
+          View on GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </div>
+      <div class="card reveal">
+        <div class="tagline">Computer vision</div>
+        <h3>Face recognition engine</h3>
+        <p>The detection and recognition core behind the attendance system — image preprocessing pipeline that pushed recognition accuracy past 94% under real classroom lighting conditions.</p>
+        <div class="stack-tags">
+          <span>Python</span><span>OpenCV</span><span>DeepFace</span><span>NumPy</span>
+        </div>
+        <a href="https://github.com/alishabsai2026/Teacher-Attendance-CHR" target="_blank" class="card-link">
+          View on GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="eyebrow reveal">Toolkit</div>
+    <h2 class="reveal">What I build with</h2>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+
+  <section class="block contact-block" id="contact">
+    <div class="eyebrow reveal" style="margin-left:auto;margin-right:auto;">Get in touch</div>
+    <h2 class="reveal" style="margin-left:auto;margin-right:auto;">Let's build something intelligent together</h2>
+    <p class="reveal">Open to AI/ML and full-stack roles. I reply within a day.</p>
+    <div class="contact-actions reveal">
+      <a href="mailto:ilyasalisha2@gmail.com" class="btn-glow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4V4zm0 0l8 8 8-8"/></svg>
+        ilyasalisha2@gmail.com
+      </a>
+      <a href="https://github.com/alishabsai2026" target="_blank" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.49.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.135-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.255 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+    <div class="footer-note">Designed & built by Alisha Ilyas — <span id="year"></span></div>
+  </section>
+
+</div>
+
+<script>
+  // Mobile menu toggle
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Marquee content
+  const skills = ["Python", "React JS", "TensorFlow", "OpenCV", "Flask", "DeepFace", "SQL", "Tailwind CSS", "Git"];
+  const marqueeTrack = document.getElementById('marqueeTrack');
+  const loopItems = [...skills, ...skills];
+  marqueeTrack.innerHTML = loopItems.map(s => `<span>${s}</span>`).join('');
+
+  // Skill bars
+  const skillData = [
+    ["Python", 90], ["React JS", 85], ["OpenCV / DeepFace", 82],
+    ["Flask / REST APIs", 80], ["TensorFlow / Scikit-learn", 75], ["SQL & Firebase", 78]
+  ];
+  const skillsGrid = document.getElementById('skillsGrid');
+  skillsGrid.innerHTML = skillData.map(([name, level]) => `
+    <div class="skill-row reveal">
+      <div class="skill-top"><span class="name">${name}</span><span class="pct">${level}%</span></div>
+      <div class="skill-track"><div class="skill-fill" data-level="${level}"></div></div>
+    </div>
+  `).join('');
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll reveal animation
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const fill = entry.target.querySelector('.skill-fill');
+        if (fill) {
+          const level = fill.getAttribute('data-level');
+          setTimeout(() => { fill.style.width = level + '%'; }, 150);
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
